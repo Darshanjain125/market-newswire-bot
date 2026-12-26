@@ -1,0 +1,18 @@
+# systemd unit for a Linux server (for example an Oracle Cloud free Ubuntu VM).
+# sudo cp deploy/newswire.service /etc/systemd/system/ && sudo systemctl enable --now newswire
+[Unit]
+Description=Market NewsWire - NSE/BSE announcements and stock reactions to Telegram
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/market-newswire-bot
+ExecStart=/home/ubuntu/market-newswire-bot/.venv/bin/python -m newswire.bot
+Restart=always
+RestartSec=10
+# Restart weekly so the stock list (refreshed when a week old) is reloaded.
+RuntimeMaxSec=604800
+
+[Install]
+WantedBy=multi-user.target
